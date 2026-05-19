@@ -1,0 +1,195 @@
+{% extends "base2.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - RokartZone</title>
+  {% block style %}
+  <style>
+
+body{
+  background-image: url('/static/fd_background.jfif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  /* align-items: center; */
+  /* justify-self: center; */
+
+}
+
+.login-box{
+  width:350px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+
+  border-radius:18px;
+  overflow:hidden;
+
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+  transform: translate(-50%,-50%);
+     margin-top: 21%;
+   margin-left: 50%;
+
+}
+
+    /* Top Image */
+
+.top_image{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+}
+
+.top_image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.form{
+  padding:25px;
+}
+
+.form h2{
+  text-align:center;
+  color:white;
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.input-box{
+  margin-bottom:16px;
+}
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+.input-box input:focus{
+  background:rgba(255,255,255,0.22);
+  border:1px solid #fff;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+
+  border:none;
+  border-radius:10px;
+
+  background:linear-gradient(135deg,#ff512f,#dd2476);
+
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.03);
+  opacity:0.9;
+}
+
+.extra{
+  text-align:center;
+  margin-top:15px;
+  color:white;
+  font-size:14px;
+}
+
+
+.extra a{
+  color:black;
+  text-decoration:none;
+}
+
+.extra a:hover{
+  text-decoration:underline;
+}
+
+
+
+    @media (max-width: 366px) {
+
+  .login-box{
+    width: 95%;
+    margin-left: 50%;
+    margin-top: 65%;
+    transform: translate(-50%, -50%);
+  }
+
+  .top_image{
+    width: 100%;
+    height: 180px;
+    margin-left: 0;
+  }
+
+  .form{
+    padding: 18px;
+    padding-top: 0;
+  }
+
+  .form h2{
+    font-size: 20px;
+  }
+
+  .input-box input{
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  .btn{
+    font-size: 14px;
+    padding: 9px;
+  }
+
+  .extra{
+    font-size: 12px;
+  }
+}
+  </style>
+  {% endblock style %}
+</head>
+<body>
+{% block body %}
+ <div class="login-box">
+
+    <!-- Top Image -->
+    <div class="top_image">
+        <img src="/static/loginxx.png" >
+    </div>
+
+    <!-- Form -->
+    <div class="form">
+      <h2>Login to Foodzone</h2>
+      <form action="/login_user" method="POST">
+        {% csrf_token %}
+        <div class="input-box">
+          <input type="text" name="email" placeholder="Email or Mobile" required style="box-sizing: border-box;">
+        </div>
+
+        <div class="input-box">
+          <input type="password" name="password" placeholder="Password" required style="box-sizing: border-box;">
+        </div>
+
+      <input type="submit" class="btn" value="Login">
+      </form>
+
+      <div class="extra">
+        <p>Don't have an account? <a href="/register_user">Register</a></p>
+           <a href="/forgotpass">Forgot Password</a>
+      </div>
+
+    </div>
+ </div>
+{% endblock body %}
+</body>
+</html>

@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ {% block title %}food{% endblock title %}
+ {% block style %}
+ <style>
+
+
+.marquee-text {
+  padding: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+ .slide{
+border: 2px solid black;	
+height: 400px;
+width: 100%;
+margin-top: -5px;
+
+}	
+.slide img{
+	height: 100%;
+	width: 100%;
+}
+.slides{
+position: relative;
+}
+.btn{
+	height: 100px;
+	width: 100px;
+	border-radius: 50%;
+	background: none;
+	border: none;
+	font-size: 30px;
+	font-weight: bold;
+	position: absolute;
+	top: 35%;
+	color: white;
+}	
+.pre{
+left: 20px;
+}
+.next{
+right: 20px;
+
+}
+.btn:hover{
+background-color: rgba(228, 228, 228, 0.3);
+} 
+/* ----------------------------food----------------------------------------------- */
+  body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      /* display: flex; */
+      /* justify-content: center; */
+      margin-top: 50px;
+    }
+
+    .card {
+      /* border: 2px solid red; */
+      width: 250px;
+      height: 400px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: 0.2s;
+      margin-left: 40px;
+      margin-top: 28px;
+    }
+    .card:hover{
+           transform: scale(1.05);
+    }
+
+    .card img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 20px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .price {
+      margin: 10px 0;
+    }
+
+    .new-price {
+      color: green;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 10px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .buy {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .cart {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .exct_product{
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: -20px;
+    }
+
+
+
+.food-form {
+    width: 250px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+.food-form label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.food-form input[type="file"],
+.food-form input[type="number"],
+.food-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.food-form input[type="file"] {
+    background: #f9f9f9;
+}
+
+.food-form input[type="text"]:focus,
+.food-form input[type="number"]:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.food-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.food-form input[type="submit"]:hover {
+    background: #45a049;
+}
+
+
+ /* =====================================rating================================= */
+ .rating_wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.rating_exct {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  height: 400px;
+  width: 100%;
+}
+
+.rating_exct::-webkit-scrollbar {
+  display: none; /* scrollbar hide */
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 10;
+}
+
+.scroll-btn.left {
+  left: 0;
+}
+
+.scroll-btn.right {
+  right: 0;
+}
+
+
+.card_rating {
+    background: #fff;
+    width: 200px;
+    height: 350px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    /* border: 2px solid blue; */
+    margin-left: 20px;
+    
+}
+.user_rating_name{
+  margin-left: -150px;
+  font-weight: bold;
+}
+
+.card_rating img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+.stars {
+    color: red;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.comment {
+    font-size: 14px;
+    color: #333;
+}  
+       
+/* -------------------------medai 366px--------------------------------------------- */
+
+  /* ----------------------------fodd media------------------------------------- */
+@media screen and (max-width: 366px){
+      .marquee-text {
+    padding: 6px;
+    font-size: 12px;
+    /* white-space: nowrap; */
+    /* margin-top: 45px; */
+    /* border: 2px solid red; */
+  }
+
+  .exct_product{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 1 row = 2 items */
+    gap: 10px;
+    padding: 5px;
+    margin-top: 8px;
+  }
+
+  .card{
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .card img{
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+  }
+
+  .title{
+    font-size: 14px;
+  }
+
+  .new-price{
+    font-size: 14px;
+  }
+
+  .old-price{
+    font-size: 12px;
+  }
+
+  button{
+    width: 100%;
+    font-size: 11px;
+    padding: 6px;
+    margin: 3px 0;
+  }
+
+  .buttons{
+    display: flex;
+    flex-direction: column;
+  }
+
+/* --------------------rating------------------------------------------- */
+   .rating_wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin-top: -1px;
+  }
+
+  .rating_exct {
+    height: auto;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .card_rating {
+    min-width: 180px;
+    width: 180px;
+    height: auto;
+    margin-left: 10px;
+    padding: 10px;
+  }
+
+  .card_rating img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .user_rating_name {
+    margin-left: 0;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .stars {
+    font-size: 18px;
+  }
+
+  .comment {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .scroll-btn {
+    font-size: 20px;
+    padding: 5px 8px;
+    top: 45%;
+  }
+
+.scroll-btn.left {
+  left: 0;
+  width: 50px;
+}
+
+.scroll-btn.right {
+  right: 0;
+  width: 50px;
+}
+
+/* -----------------------upload rating: ----------------------------- */
+  .food-form {
+    width: 90%;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .food-form h4 {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .food-form label {
+    font-size: 13px;
+  }
+
+  .food-form input[type="file"],
+  .food-form input[type="number"],
+  .food-form input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .food-form input[type="submit"] {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  
+}
+
+
+
+
+
+ </style>
+ {% endblock style %}
+</head>
+<body>
+  {% block body %}
+<!-- -----------------------slide-------------------------------------   -->
+<marquee class="marquee-text" behavior="scroll" direction="left" scrollamount="6">
+  🍕 Welcome to Food Zone! | Fresh & Delicious Meals 😋 | 20% OFF on All Orders 🎉 | Order Now 🚀
+</marquee>
+
+<!-- ------------------------------------------------------------------------------------------ -->
+ <h2 style="text-align: center; margin-top: -5px;">All Food Items</h2>
+<div class="exct_product">
+
+{% for i in food %}
+ <div class="card">
+    <img src="{{i.image.url}}">
+
+    <div class="title">{{i.title}}</div>
+
+    <div class="price">
+      <span class="new-price">₹{{i.price}}</span>
+      <span class="old-price">₹{{i.old_price}}</span>
+    </div>
+
+    <div class="buttons">
+      <button class="buy">Buy Now</button>
+         <a href="{% url 'add_to_cart' 'food' i.id %}"><button class="cart">Add to Cart</button></a>
+    </div>
+  </div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- ----------------------------------------------ratings--------------------------------- -->
+
+<div class="rating_wrapper">
+  <button class="scroll-btn left" onclick="scrollleft()"><</button>
+
+<div class="rating_exct" id="slider">
+    {% for i in rate %}
+  <div class="card_rating">
+
+   {% if i.image %}
+    <img src="{{i.image.url}}">
+{% else %}
+    <img src="/static/default.png">
+{% endif %}
+
+      <p class="user_rating_name">{{i.user.full_name}}</p>
+
+      <div class="stars">
+          {% for x in "12345" %}
+    {% if forloop.counter <= i.star|default:0 %}
+        ★
+    {% else %}
+        ☆
+    {% endif %}
+{% endfor %}
+      </div>
+
+      <div class="comment">
+          <!-- Yeh bahut accha product hai. Mujhe iska quality aur design dono pasand aaya -->
+          {{i.comment}}
+      </div>
+  </div>
+  {% endfor %}
+
+
+</div>
+  <button class="scroll-btn right" onclick="scrollRight()">❯</button>
+
+</div>
+
+
+
+
+<script>
+  
+function scrollleft() {
+  document.getElementById("slider").scrollBy({
+    left: -300,
+    behavior: 'smooth'
+  });
+}
+
+function scrollRight() {
+  document.getElementById("slider").scrollBy({
+    left: 300,
+    behavior: 'smooth'
+  });
+}
+</script>
+
+ <!-- ---------------------------------------rating--upload------------------------------- -->
+
+<form action="/food" method="POST" enctype="multipart/form-data" class="food-form">
+  {% csrf_token %}
+  <h4> Plz Enter your ratings Details</h4>
+  <label>Upload Image</label>
+  <input type="file" name="image"><br><br>
+
+  <label>Rating Count</label>
+  <input name="rcount" type="number" placeholder="Enter rating count 1 to 5" required><br><br>
+
+  <label>Comment</label>
+  <input type="text" name="comment" placeholder="Enter your comment" required><br><br>
+
+  <input type="submit" value="Submit">
+</form>
+{% endblock body %}
+</body>
+</html>

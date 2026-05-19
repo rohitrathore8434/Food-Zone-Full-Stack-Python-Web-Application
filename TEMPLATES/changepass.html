@@ -1,0 +1,216 @@
+{% extends "base2.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Password</title>
+
+{% block style %}
+<style>
+
+body{
+  background-image: url('/static/fd_background.jfif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Main Box */
+.change-box{
+  width:350px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+
+  border-radius:18px;
+  overflow:hidden;
+
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+
+  transform: translate(-50%,-50%);
+  margin-top:21%;
+  margin-left:50%;
+}
+
+/* Top Image */
+.top_image{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+}
+
+.top_image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Form Section */
+.form{
+  padding:25px;
+}
+
+.form h2{
+  text-align:center;
+  color:white;
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+/* Input Box */
+.input-box{
+  margin-bottom:16px;
+}
+
+.input-box input{
+  width:100%;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  outline:none;
+  font-size:14px;
+}
+
+.input-box input:focus{
+  background:rgba(255,255,255,0.22);
+  border:1px solid #fff;
+}
+
+/* Button */
+.btn{
+  width:100%;
+  padding:12px;
+
+  border:none;
+  border-radius:10px;
+
+  background:linear-gradient(135deg,#ff512f,#dd2476);
+
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.03);
+  opacity:0.9;
+}
+
+/* Links */
+.extra{
+  text-align:center;
+  margin-top:15px;
+  color:white;
+  font-size:14px;
+}
+
+.extra a{
+  color:black;
+  text-decoration:none;
+}
+
+.extra a:hover{
+  text-decoration:underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 366px){
+
+  .change-box{
+    width:95%;
+    margin-left:50%;
+  margin-top: 65%;
+    transform: translate(-50%, -50%);
+  }
+
+  .top_image{
+    width:100%;
+    height:180px;
+  }
+
+  .form{
+    padding:18px;
+    padding-top:0;
+  }
+
+  .form h2{
+    font-size:22px;
+  }
+
+  .input-box input{
+    font-size:13px;
+    padding:9px;
+  }
+
+  .btn{
+    font-size:14px;
+    padding:10px;
+  }
+
+  .extra{
+    font-size:12px;
+  }
+}
+
+</style>
+{% endblock style %}
+</head>
+
+<body>
+
+{% block body %}
+
+<div class="change-box">
+
+    <!-- Top Image -->
+    <div class="top_image">
+        <img src="/static/registerxx.png">
+    </div>
+
+    <!-- Form -->
+    <div class="form">
+
+      <h2>Change Password</h2>
+
+      <form method="POST" action="/changepass">
+        {% csrf_token %}
+
+        <!-- Hidden Email -->
+        <input type="hidden" name="email" value="{{emm}}">
+
+        <!-- New Password -->
+        <div class="input-box">
+          <input type="password" name="new_password" placeholder="Enter New Password" required style="box-sizing: border-box;">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="input-box">
+          <input type="password" name="confirm_password" placeholder="Confirm Password" required
+                 style="box-sizing: border-box;">
+        </div>
+
+        <input type="submit" class="btn" value="Change Password">
+
+      </form>
+
+      <div class="extra">
+        <p>
+          <a href="/login_user">Back to Login</a>
+        </p>
+      </div>
+
+    </div>
+</div>
+
+{% endblock body %}
+
+</body>
+</html>

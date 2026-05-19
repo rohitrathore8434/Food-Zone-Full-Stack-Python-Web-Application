@@ -1,0 +1,466 @@
+{% extends "base2.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ {% block title %}home{% endblock title %}
+ {% block style %}
+ <style>
+
+
+.marquee-text {
+  padding: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+ .slide{
+/* border: 2px solid black;	 */
+height: 400px;
+width: 1280px;
+margin: auto;
+margin-top: -5px;
+border-radius: 40%;
+
+}
+.slide img{
+	height: 100%;
+	width: 100%;
+  border-radius: 20px;
+}
+.slides{
+position: relative;
+}
+.btn{
+	height: 100px;
+	width: 100px;
+	border-radius: 50%;
+	background: none;
+	border: none;
+	font-size: 30px;
+	font-weight: bold;
+	position: absolute;
+	top: 45%;
+	color: white;
+}
+.pre{
+left: 30px;
+}
+.next{
+right: 30px;
+
+}
+.btn:hover{
+background-color: rgba(228, 228, 228, 0.3);
+}
+/* ----------------------------food----------------------------------------------- */
+  body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      /* display: flex; */
+      /* justify-content: center; */
+      margin-top: 50px;
+    }
+
+    .card {
+      /* border: 2px solid red; */
+      width: 250px;
+      height: 400px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: 0.2s;
+      margin-left: 40px;
+      margin-top: 20px;
+    }
+    .card:hover{
+           transform: scale(1.05);
+    }
+
+    .card img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 20px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .price {
+      margin: 10px 0;
+    }
+
+    .new-price {
+      color: green;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 10px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .buy {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .cart {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .exct_product{
+      display: flex;
+      flex-wrap: wrap;
+    }
+/* ===============================contectus============================ */
+ body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .info-item {
+            margin: 10px 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .contect_btn {
+            background: #ff4d4d;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-form button:hover {
+            background: #e60000;
+        }
+
+
+/* -------------------------contect media-------------------------------- */
+
+@media(max-width:467px){
+   .container {
+    width: 95%;
+    margin: 20px auto;
+    flex-direction: column;   /* vertical layout */
+    gap: 15px;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .info-item {
+    font-size: 13px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .contact-form textarea {
+    height: 100px;
+  }
+
+  .contact-form button {
+    width: 100%;        /* full width button */
+    padding: 10px;
+    font-size: 14px;
+  }
+/* ------------------------------------slide media----------------------- */
+  .slide {
+    width: 344px;
+    height: 220px;
+    border-radius: 20px;
+    margin-top: 0;
+    margin: auto;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  .btn {
+    height: 50px;
+    width: 50px;
+    font-size: 20px;
+    top: 34%;
+  }
+
+  .pre {
+    left: 5px;
+  }
+
+  .next {
+    right: 5px;
+  }
+    .marquee-text {
+    padding: 6px;
+    font-size: 12px;
+    /* white-space: nowrap; */
+    /* margin-top: 45px; */
+    /* border: 2px solid red; */
+  }
+/* ---------------------food--media------------------------------------------- */
+.exct_product{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 1 row = 2 items */
+    gap: 10px;
+    padding: 5px;
+  }
+
+  .card{
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .card img{
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+  }
+
+  .title{
+    font-size: 14px;
+  }
+
+  .new-price{
+    font-size: 14px;
+  }
+
+  .old-price{
+    font-size: 12px;
+  }
+
+  button{
+    width: 100%;
+    font-size: 11px;
+    padding: 6px;
+    margin: 3px 0;
+  }
+
+  .buttons{
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+ </style>
+ {% endblock style %}
+</head>
+<body>
+  {% block body %}
+<!-- -----------------------slide-------------------------------------   -->
+<marquee class="marquee-text" behavior="scroll" direction="left" scrollamount="6">
+  🍕 Welcome to Food Zone! | Fresh & Delicious Meals 😋 | 20% OFF on All Orders 🎉 | Order Now 🚀
+</marquee>
+
+<div class="slides">
+
+	<div class="slide">
+		<img src="/static/crousel1.jpeg">
+	</div>
+
+	<div class="slide">
+		<img src="/static/crousel2.jpeg">
+	</div>
+
+	<div class="slide">
+	<img src="/static/crousel3.jpeg">
+	</div>
+
+	<div class="slide">
+		<img src="/static/crousel4.jpeg">
+	</div>
+  <div class="slide">
+		<img src="/static/crousel5.jpeg">
+	</div>
+  <div class="slide">
+		<img src="/static/crousel6.jpeg">
+	</div>
+
+</div>
+<div>
+<button onclick="nextslide(-1);" class="pre btn"><</button>
+<button onclick="nextslide(1);" class="next btn">></button>
+</div>
+
+<script>
+let index = 0;
+
+function nextslide(number){
+index = index + number;
+
+let all_slides = document.getElementsByClassName('slide');
+
+if(index < 0){
+index = all_slides.length - 1;
+}
+
+if(index >= all_slides.length){
+index = 0;
+}
+
+slidshow(index);
+}
+
+slidshow(index);
+
+function slidshow(num){
+let all_slide = document.getElementsByClassName('slide');
+
+for(let i = 0; i < all_slide.length; i++){
+all_slide[i].style.display = "none";
+}
+
+all_slide[num].style.display = "block";
+}
+
+/* --------- Auto Slide ----------- */
+setInterval(function(){
+nextslide(1);
+},1500);  // 3000ms = 3 seconds
+</script>
+<!-- ------------------------------------------------------------------------------------------ -->
+ <!-- <h2 style="text-align: center;">All Food Items</h2> -->
+<div class="exct_product">
+
+{% for i in food %}
+ <div class="card">
+    <img src="{{i.image.url}}">
+
+    <div class="title">{{i.title}}</div>
+
+    <div class="price">
+      <span class="new-price">₹{{i.price}}</span>
+      <span class="old-price">₹{{i.old_price}}</span>
+    </div>
+
+    <div class="buttons">
+      <button class="buy">Buy Now</button>
+         <a href="{% url 'add_to_cart' 'home_food' i.id %}"><button class="cart">Add to Cart</button></a>
+    </div>
+  </div>
+
+{% endfor %}
+
+</div>
+<div id="contect_hook"></div>
+<!-- ---------------------------contect us--------------------------------- -->
+   <div class="container">
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h2>Contact Us</h2>
+            <p>Have questions about our food or your order? Reach out to us anytime!</p>
+
+            <div class="info-item"><strong>📍 Address:</strong> 123 Food Street, India</div>
+            <div class="info-item"><strong>📞 Phone:</strong> +91 98765 43210</div>
+            <div class="info-item"><strong>📧 Email:</strong> support@foodsite.com</div>
+            <div class="info-item"><strong>⏰ Hours:</strong> 10 AM - 11 PM</div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <h2>Send Message</h2>
+
+            <form action="/home/" method="POST">
+              {% csrf_token %}
+                <input type="text" placeholder="Your Name" name="name" required>
+                <input type="email" placeholder="Your Email" name="email" required>
+                <input type="tel" placeholder="Your Phone" name="mobile" >
+                <textarea placeholder="Your Message" name="massege" required></textarea>
+                <input type="submit" value="Send Message" class="contect_btn">
+            </form>
+        </div>
+
+    </div>
+
+
+{% endblock body %}
+</body>
+</html>
